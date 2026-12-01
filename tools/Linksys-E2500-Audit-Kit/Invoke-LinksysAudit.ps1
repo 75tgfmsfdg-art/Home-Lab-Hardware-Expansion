@@ -76,7 +76,7 @@ $result=[ordered]@{
     default_routes=$routes
     gateway_probes=$gatewayRows
     scope=@('Read-only; no adapter, route, firewall, DNS, router, firmware, or credential changes.','Only configured default gateways probed; no LAN sweep or internet host checks.','Unauthenticated HTTP(S) root page only; response bodies, cookies, and credentials are not saved.')
-    limitations=@('Runs on ARMADILLO, not on the Linksys router. Router USB storage does not autorun this program.','A router with no address reachable from current PC configuration needs a separately approved temporary host address or router-side access.','Does not establish firmware recovery capability or validate an image.')
+    limitations=@('Runs on the Windows host computer, not on the Linksys router. Router USB storage does not autorun this program.','A router with no address reachable from current PC configuration needs a separately approved temporary host address or router-side access.','Does not establish firmware recovery capability or validate an image.')
 }
 $json=$result|ConvertTo-Json -Depth 9
 [IO.File]::WriteAllText((Join-Path $outDir 'audit.json'),$json,(New-Object Text.UTF8Encoding($false)))
@@ -89,3 +89,4 @@ $lines += ''; $lines += 'No settings changed. Review IP/MAC details before shari
 [IO.File]::WriteAllLines((Join-Path $outDir 'summary.txt'),$lines,(New-Object Text.UTF8Encoding($false)))
 Write-Host "Audit saved to: $outDir" -ForegroundColor Green
 Write-Host 'Read-only checks only; no settings or credentials were changed.'
+
