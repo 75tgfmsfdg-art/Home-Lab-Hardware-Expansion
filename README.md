@@ -16,3 +16,7 @@ Use the Linksys audit kit only on hardware you own or administer. Connect throug
 ## License
 
 Original scripts and documentation in this repository are MIT licensed. Upstream firmware, operating-system tools, and driver packages retain their own licenses and are linked rather than redistributed.
+
+## Project updates
+
+Routine verified updates follow the [shared project publishing and improvement policy](https://github.com/75tgfmsfdg-art/Persona-Independent-AI/blob/main/docs/PROJECT-PUBLISHING-POLICY.md).
