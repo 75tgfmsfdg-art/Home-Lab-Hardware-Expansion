@@ -7,8 +7,9 @@
 ## Executive summary
 
 - **Armadillo (Dell Latitude E6530):** already at its documented 16 GB RAM ceiling (2 Ã— 8 GB DDR3-1600). Its 320 GB 7200 RPM HGST hard drive is the clearest performance upgrade target. Procure a 1 TB or 2 TB 2.5-inch SATA SSD; no additional RAM is needed.
-- **Intel NUC:** exact model is NUC8i7HNKQC with a soldered Core i7-8705G. The CPU is not upgradeable. Intel supports up to 32 GB DDR4-2400 across two SO-DIMM sockets and two M.2 storage connectors. The installed 256 GB Intel SSD was previously confirmed healthy, but installed RAM and actual M.2 slot occupancy were not captured in the latest live evidence.
-- **Do not order NUC RAM or SSDs until the NUC is online and its actual modules and slot occupancy are read.** An earlier seller-reported 24 GB RAM figure is not a verified live inventory.
+- **Intel NUC:** exact model is NUC8i7HNKQC with a soldered Core i7-8705G. The CPU is not upgradeable. Intel supports up to 32 GB DDR4-2400 across two SO-DIMM sockets and two M.2 storage connectors. The live 2026-12-31 audit confirms 24 GB RAM (16 GB + 8 GB Kingston DDR4-2400) and one 256 GB Intel NVMe SSD reporting Healthy. The second M.2 connector's physical occupancy remains unverified.
+- **NUC RAM:** 24 GB is confirmed (one 16 GB and one 8 GB Kingston module, both DDR4-2400). A matched 2 x 16 GB kit reaches the 32 GB maximum; this is optional unless workloads show memory pressure.
+- **NUC storage:** one 256 GB Intel NVMe is detected and reports Healthy. Confirm the second M.2 connector physically before ordering another SSD.
 
 ## 1. Armadillo â€” Dell Latitude E6530
 
@@ -54,17 +55,17 @@
 |---|---|
 | Model | Intel NUC8i7HNKQC (Hades Canyon / NUC8i7HNB board) |
 | CPU | Intel Core i7-8705G, 4 cores / 8 threads; soldered-down |
-| RAM installed | **Not confirmed in the 2026-12-30 live evidence.** Factory SKU shipped with 16 GB (2 Ã— 8 GB); earlier seller report of 24 GB is unverified. |
+| RAM installed | **24 GB confirmed live (2026-12-31):** Kingston 16 GB (ChannelA-DIMM0, part 9905663-030.A00G) + Kingston 8 GB (ChannelB-DIMM0, part 9905624-033.A00G), both DDR4-2400. |
 | RAM maximum | 32 GB DDR4-2400, two 260-pin SO-DIMM slots, non-ECC |
 | Memory voltage | Intel guide specifies 1.2 V low-voltage memory; use a matched JEDEC kit |
-| Storage installed | 256 GB Intel SSD; previously reported healthy |
+| Storage installed | INTEL SSDPEKKW256G8, 256 GB NVMe; Windows reports Healthy / Online. |
 | Storage expansion | Two M.2 M-key connectors; supports M.2 2242/2280 SATA or PCIe Gen 3 x4 NVMe |
-| Actual M.2 slot occupancy | **Not confirmed live.** Inspect before buying. |
+| Actual M.2 slot occupancy | One internal NVMe disk is detected. Physical occupancy of the second M.2 connector remains unverified; inspect before buying. |
 | CPU upgrade | Not possible; processor is soldered down. |
 
 ### Maximums and recommended upgrades
 
-**Memory:** Maximum is **32 GB (2 Ã— 16 GB) DDR4-2400, 260-pin SO-DIMM, 1.2 V, non-ECC**. Use a matched pair for dual-channel operation. Buy only if the live audit shows less than 32 GB. If the NUC has 24 GB, replace the mismatched configuration with a matched 2 Ã— 16 GB kit; if it already has 32 GB, buy no RAM.
+**Memory:** Maximum is **32 GB (2 x 16 GB) DDR4-2400, 260-pin SO-DIMM, 1.2 V, non-ECC**. The installed 16 GB + 8 GB configuration is confirmed. A matched 2 x 16 GB kit would reach the platform maximum, but it is an optional capacity/dual-channel optimization, not an urgent purchase unless workloads show memory pressure.
 
 **Storage:** The platform supports two M.2 connectors and PCIe Gen 3 x4 NVMe. The existing 256 GB Intel SSD was reported healthy. Prefer adding a **1 TB or 2 TB M.2 2280 PCIe Gen 3 x4 NVMe SSD** in the free connector, if confirmed free, rather than replacing the existing drive. A compatible SATA M.2 module is also supported, but NVMe is preferred for the expansion slot.
 
@@ -72,7 +73,7 @@
 
 ### NUC procurement
 
-1. **Conditional:** 32 GB (2 Ã— 16 GB) DDR4-2400 1.2 V non-ECC SO-DIMM kit, only if the live audit confirms less than 32 GB.
+1. **Optional:** 32 GB (2 x 16 GB) DDR4-2400 1.2 V non-ECC SO-DIMM kit; 24 GB is installed now, so upgrade only if workload measurements justify the extra 8 GB and matched modules.
 2. **Conditional:** 1 TB or 2 TB M.2 2280 NVMe PCIe Gen 3 x4 SSD, only after confirming an unused compatible M.2 connector.
 3. **Do not buy:** CPU or GPU.
 4. **Do not replace:** the healthy 256 GB Intel SSD unless a later health check or capacity requirement justifies it.
@@ -82,7 +83,7 @@
 | Priority | Device | Part | Decision |
 |---|---|---|---|
 | 1 | Armadillo | 1 TB 2.5-inch SATA III SSD | Recommended; confirm SMART/backup and cloning plan first |
-| 2 | NUC | 32 GB (2 Ã— 16 GB) DDR4-2400 SO-DIMM kit | Conditional on live RAM inventory |
+| 2 | NUC | 32 GB (2 x 16 GB) DDR4-2400 SO-DIMM kit | Optional; 24 GB installed, upgrade if workload warrants |
 | 3 | NUC | 1â€“2 TB M.2 2280 NVMe PCIe 3.0 x4 SSD | Conditional on live slot inventory |
 | Defer | Armadillo | CPU / Wi-Fi replacement | Low priority; compatibility and thermal/driver validation required |
 | No purchase | Armadillo | RAM | Already at 16 GB maximum |
@@ -97,8 +98,8 @@
 - Clone to the SSD, verify boot and data, then retain the original HDD as rollback until acceptance.
 
 ### NUC
-- Bring the NUC online and capture live Win32_PhysicalMemory/SPD details, slot population, and total RAM.
-- Capture Get-Disk, Get-PhysicalDisk, NVMe model/firmware, and both M.2 connector occupancy.
+- Live RAM audit completed: 24 GB across two Kingston SO-DIMMs, both 2400 MT/s.
+- Live disk audit completed: 256 GB INTEL SSDPEKKW256G8 NVMe, Windows HealthStatus Healthy / OperationalStatus OK. Physical occupancy of the second M.2 connector still needs inspection.
 - Confirm the 256 GB Intel SSD's current health and free space.
 - Order only the missing capacity; preserve Windows 11 X-Lite and all existing data.
 - No BIOS update, OS reinstall, repartition, or destructive operation is included in this hardware assessment.
