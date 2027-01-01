@@ -20,3 +20,8 @@ Original scripts and documentation in this repository are MIT licensed. Upstream
 ## Project updates
 
 Routine verified updates follow the [shared project publishing and improvement policy](https://github.com/75tgfmsfdg-art/Persona-Independent-AI/blob/main/docs/PROJECT-PUBLISHING-POLICY.md).
+
+
+## Hardware upgrade assessment
+
+- `docs/HARDWARE-UPGRADE-ASSESSMENT-2026-12-31.md`: live Armadillo inventory, Intel NUC platform limits, conditional upgrade options, procurement order, and pre-install verification gates. NUC memory and M.2 occupancy remain unverified until the NUC is online.
